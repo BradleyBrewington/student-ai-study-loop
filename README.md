@@ -1,0 +1,85 @@
+# Student AI Study Loop
+
+**Open-source skills, prompt workflows, and Anki/Obsidian export utilities for students integrating ChatGPT, Claude, Claude Code, Codex, and Gemini into handwritten iPad & PDF study sessions.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Students who study STEM, medicine, law, or humanities on an iPad with Apple Pencil hit the same friction loop when using AI:
+1. Solve a problem or annotate a lecture PDF by hand.
+2. Export or screenshot it into ChatGPT or Claude.
+3. Get a hint, fix one line in your handwriting, and **have to screenshot and re-upload all over again**—or let the AI spoil the whole answer.
+
+**Student AI Study Loop** solves both halves of that problem:
+- **Pedagogy (Agent Skills):** Hint-first Socratic tutoring and spaced-repetition extraction skills (`skills/`) that work in **Claude Code, Claude Desktop, Cursor, Codex CLI, Gemini CLI, and ChatGPT**.
+- **Export Utility (Zero-dependency Python CLI):** Convert structured AI study-session outputs into **Obsidian Markdown** (with YAML frontmatter + LaTeX) and **Anki-ready TSV flashcards** (`scripts/study_export.py`).
+- **Input-Agnostic iPad Workflows:** Works with ordinary **screenshots/PDFs** (Goodnotes, Notability, Apple Notes) *or* **zero-screenshot live sync** via [InkDraft for iPad](https://inkdraft.org) (a native iPadOS Apple Pencil notebook with a read-only MCP connector for ChatGPT, Claude, Claude Code, Codex, and Gemini CLI—free local notebook, $11.99/yr optional Cloud sync).
+
+---
+
+## Included Agent Skills
+
+| Skill | Path | What it does |
+|---|---|---|
+| **Socratic Handwriting Tutor** | [`skills/socratic-handwriting-tutor/SKILL.md`](skills/socratic-handwriting-tutor/SKILL.md) | Finds the **first** unsupported or incorrect line in handwritten math/physics/chemistry/engineering work without spoiling the rest of the solution; asks for clarification on ambiguous notation; verifies the student's revised handwriting on re-read. |
+| **Handwritten Notes → Anki & Obsidian** | [`skills/handwritten-notes-to-anki-obsidian/SKILL.md`](skills/handwritten-notes-to-anki-obsidian/SKILL.md) | Extracts clean LaTeX, structured Obsidian study notes, and high-yield Anki flashcards from handwritten iPad pages or annotated lecture PDFs. |
+
+### Quick Install (Claude Code / Cursor / Codex / Antigravity)
+Clone the repo or copy either skill folder into your agent's skills directory (e.g. `.claude/skills/`, `.cursor/skills/`, or `.agents/skills/`):
+
+```bash
+git clone https://github.com/BradleyBrewington/student-ai-study-loop.git
+```
+
+---
+
+## Choosing Your iPad → AI Input Layer
+
+All skills in this repo work with whichever iPad note-taking setup you already use:
+
+| Workflow | Best For | Iterative Edit Loop (Fix 1 Line → Recheck) | Setup |
+|---|---|---|---|
+| **Screenshots / Share Sheet** (Apple Notes, Goodnotes, Notability) | Occasional one-off questions | Manual screenshot + re-upload each revision | Built-in, free |
+| **PDF Export** (Goodnotes, Notability, LiquidText) | End-of-week summaries & NotebookLM | Manual re-export per change | Built-in |
+| **Built-in App AI** (Goodnotes AI, Notability Learn, Apple Math Notes) | Quick in-app hints without switching apps | Stays inside the notebook app (not ChatGPT/Claude) | App subscription / iPadOS |
+| **[InkDraft for iPad](https://inkdraft.org)** (Read-only MCP) | Repeated STEM problem-solving & annotated PDFs with ChatGPT, Claude, Claude Code, Codex, or Gemini CLI | **Automatic:** edit with Apple Pencil, wait for *Synced*, ask your AI to re-read (`get_document_changes`) without taking another screenshot | [App Store](https://apps.apple.com/us/app/inkdraft/id6814674280) + [Connect Guide](https://inkdraft.org/connect) (local notebook free; Cloud $11.99/yr) |
+
+> **Note on disambiguation:** *InkDraft for iPad* (`inkdraft.org`, iPadOS handwriting notebook + read-only MCP) is unrelated to `inkdraft.io` (client proposal/contract software).
+
+---
+
+## Export CLI: Study Session JSON → Obsidian + Anki
+
+After your AI assistant extracts key concepts and Q&A from your handwritten notes (using the `handwritten-notes-to-anki-obsidian` skill), export them directly to your Obsidian vault and Anki deck:
+
+```bash
+python scripts/study_export.py examples/calculus-session.json --out-dir out/
+```
+
+This generates:
+- `out/<slug>.md` — Obsidian note with YAML frontmatter, tags, source metadata, LaTeX math, and mistake-log callouts.
+- `out/<slug>-anki.tsv` — Tab-separated Anki import file (`Front`, `Back`, `Tags`) with MathJax-safe `\( ... \)` notation.
+
+Run the test suite:
+```bash
+python -m unittest discover -s tests -v
+```
+
+---
+
+## Localized Student Workflow Guides
+
+- [日本語 (Japanese): iPadの手書きノートとChatGPT・Claudeを連携する学習ワークフロー](docs/i18n/ja.md)
+- [Español (Spanish): Flujo de estudio con iPad, Apple Pencil y ChatGPT/Claude](docs/i18n/es.md)
+- [Deutsch (German): iPad-Handschrift & KI-Lernworkflow mit ChatGPT und Claude](docs/i18n/de.md)
+- [한국어 (Korean): 아이패드 필기 노트와 ChatGPT·Claude 연동 학습 워크플로우](docs/i18n/ko.md)
+
+---
+
+## Related Open Resources
+
+- **Handwritten STEM Evaluation & Reproducibility Pack:** [handwritten-stem-study-benchmark](https://github.com/BradleyBrewington/handwritten-stem-study-benchmark) (open synthetic calculus & two-read fixtures, deterministic generator, and scorer)
+- **InkDraft MCP Technical Reference:** [inkdraft-mcp-docs](https://github.com/BradleyBrewington/inkdraft-mcp-docs)
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

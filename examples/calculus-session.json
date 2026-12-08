@@ -1,0 +1,32 @@
+{
+  "title": "Calculus Chain Rule and Quotient Rule Review",
+  "course": "MATH 101",
+  "date": "2026-12-07",
+  "source": "iPad handwritten derivation (InkDraft MCP)",
+  "tags": ["calculus", "derivatives", "study-loop"],
+  "summary": "Reviewed chain rule inner-derivative factors, quotient rule sign order, and explicit parentheses for trigonometric powers.",
+  "mistakes_caught": [
+    {
+      "line": "Line 2",
+      "mistake": "Differentiated sin(x^2) as cos(x^2) without multiplying by d/dx(x^2).",
+      "fix": "Apply the chain rule: d/dx[sin(x^2)] = 2x cos(x^2)."
+    },
+    {
+      "line": "Line 3",
+      "mistake": "Used + instead of - in the numerator of the quotient rule.",
+      "fix": "Use (f'g - fg') / g^2."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is \\(\\frac{d}{dx}\\sin(x^2)\\)?",
+      "back": "\\(2x\\cos(x^2)\\) (chain rule).",
+      "tags": ["calculus", "chain-rule"]
+    },
+    {
+      "front": "State the quotient rule for \\(\\frac{d}{dx}\\left(\\frac{f(x)}{g(x)}\\right)\\).",
+      "back": "\\(\\frac{f'(x)g(x) - f(x)g'(x)}{g(x)^2}\\).",
+      "tags": ["calculus", "quotient-rule"]
+    }
+  ]
+}
