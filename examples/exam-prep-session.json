@@ -1,0 +1,36 @@
+{
+  "title": "FE Fluid Mechanics & Actuarial Exam P Practice Error Log",
+  "course": "FE Mechanical / SOA Exam P Self-Study",
+  "date": "2026-12-09",
+  "source": "iPad handwritten practice scratchpad",
+  "tags": ["exam-prep", "fe-exam", "exam-p", "error-log"],
+  "summary": "Review of two common exam traps caught during timed handwritten practice: gauge vs. absolute pressure in ideal-gas calculations (FE) and joint PDF integration bounds over a triangular support region (Exam P).",
+  "key_equations": [
+    "P_{\\text{abs}} = P_{\\text{gauge}} + P_{\\text{atm}}",
+    "f_X(x) = \\int_{x}^{1} 2\\,dy = 2(1 - x), \\quad 0 < x < 1"
+  ],
+  "mistakes_caught": [
+    {
+      "problem": "FE Thermodynamics — Compressed air tank mass calculation",
+      "first_error_line": "Line 2: Substituted P = 350 kPa (gauge) directly into m = PV / (RT)",
+      "fix": "Added P_atm = 101.3 kPa to obtain P_abs = 451.3 kPa before applying the ideal gas law."
+    },
+    {
+      "problem": "SOA Exam P — Marginal density from f(x,y) = 2 on 0 < x < y < 1",
+      "first_error_line": "Line 3: Integrated y from 0 to 1 instead of x to 1",
+      "fix": "Restricted the inner integral lower bound to y = x to respect the support constraint x < y < 1."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "FE Exam Trap: What pressure must be substituted into \\( PV = mRT \\) when a problem states tank pressure in kPa gauge?",
+      "back": "Absolute pressure \\( P_{\\text{abs}} = P_{\\text{gauge}} + P_{\\text{atm}} \\) (and absolute temperature in Kelvin or Rankine).",
+      "tags": ["fe-exam", "thermodynamics", "error-log"]
+    },
+    {
+      "front": "Exam P Trap: Given joint density \\( f(x,y) \\) on \\( 0 < x < y < 1 \\), what are the integration bounds on \\( y \\) to find marginal \\( f_X(x) \\)?",
+      "back": "Integrate \\( y \\) from \\( x \\) to \\( 1 \\) (not \\( 0 \\) to \\( 1 \\)), because \\( y > x \\) across the support.",
+      "tags": ["exam-p", "probability", "error-log"]
+    }
+  ]
+}

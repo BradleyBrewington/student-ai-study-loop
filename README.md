@@ -66,6 +66,15 @@ python -m unittest discover -s tests -v
 
 ---
 
+## Specialized Workflow Guides (Exam Prep, Tutoring Centers & Accessibility)
+
+- **[FE/PE, Actuarial (Exam P/FM) & MCAT Self-Study Protocol](docs/professional-exams-fe-actuarial-mcat.md)** — anti-spoiler formula-handbook checking + personal Anki error-log export (`examples/exam-prep-session.json`)
+- **[5-Minute Pre-Tutor Queue Triage for University Math & STEM Learning Centers](docs/tutoring-center-queue-triage.md)** — academic-integrity-safe first-error triage while students wait in drop-in peer-tutoring queues
+- **[Assistive Technology Guide: Dysgraphia & Motor Accommodations in STEM](docs/assistive-technology-dysgraphia-stem.md)** — large-ink iPad handwriting to ambiguity-checked LaTeX, Obsidian, and Anki without manual screenshot cropping
+- **[Interactive Two-Read Freshness Challenge (Client-Side Self-Check)](https://bradleybrewington.github.io/inkdraft-mcp-docs/two-read-challenge/)** — 5-minute browser self-test comparing manual screenshot re-uploads vs. live synced page re-reads on your own iPad
+
+---
+
 ## Localized Student Workflow Guides
 
 - [日本語 (Japanese): iPadの手書きノートとChatGPT・Claudeを連携する学習ワークフロー](docs/i18n/ja.md)
