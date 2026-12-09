@@ -23,12 +23,17 @@ Students who study STEM, medicine, law, or humanities on an iPad with Apple Penc
 | **Socratic Handwriting Tutor** | [`skills/socratic-handwriting-tutor/SKILL.md`](skills/socratic-handwriting-tutor/SKILL.md) | Finds the **first** unsupported or incorrect line in handwritten math/physics/chemistry/engineering work without spoiling the rest of the solution; asks for clarification on ambiguous notation; verifies the student's revised handwriting on re-read. |
 | **Handwritten Notes → Anki & Obsidian** | [`skills/handwritten-notes-to-anki-obsidian/SKILL.md`](skills/handwritten-notes-to-anki-obsidian/SKILL.md) | Extracts clean LaTeX, structured Obsidian study notes, and high-yield Anki flashcards from handwritten iPad pages or annotated lecture PDFs. |
 
-### Quick Install (Claude Code / Cursor / Codex / Antigravity)
-Clone the repo or copy either skill folder into your agent's skills directory (e.g. `.claude/skills/`, `.cursor/skills/`, or `.agents/skills/`):
+### Quick Install (Claude / Claude Code / Cursor / Codex / Antigravity)
 
-```bash
-git clone https://github.com/BradleyBrewington/student-ai-study-loop.git
-```
+- **Claude & Claude Code (1-step Plugin + InkDraft Connector):**
+  ```text
+  /plugin install inkdraft --marketplace BradleyBrewington/inkdraft-claude-plugin
+  ```
+  *(Or on `claude.ai` / Claude Desktop: **Customize → Plugins → Add → Add marketplace → `BradleyBrewington/inkdraft-claude-plugin`**, or connect the standalone connector at [claude.ai/directory/inkdraft](https://claude.ai/directory/inkdraft).)*
+- **Any Agent Skills Directory (`.claude/skills/`, `.cursor/skills/`, `.agents/skills/`):**
+  ```bash
+  git clone https://github.com/BradleyBrewington/student-ai-study-loop.git
+  ```
 
 ---
 
