@@ -12,7 +12,7 @@ Students who study STEM, medicine, law, or humanities on an iPad with Apple Penc
 **Student AI Study Loop** solves both halves of that problem:
 - **Pedagogy (Agent Skills):** Hint-first Socratic tutoring and spaced-repetition extraction skills (`skills/`) that work in **Claude Code, Claude Desktop, Cursor, Codex CLI, Gemini CLI, and ChatGPT**.
 - **Export Utility (Zero-dependency Python CLI):** Convert structured AI study-session outputs into **Obsidian Markdown** (with YAML frontmatter + LaTeX) and **Anki-ready TSV flashcards** (`scripts/study_export.py`).
-- **Input-Agnostic iPad Workflows:** Works with ordinary **screenshots/PDFs** (Goodnotes, Notability, Apple Notes) *or* **zero-screenshot live sync** via [InkDraft for iPad](https://inkdraft.org) (a native iPadOS Apple Pencil notebook with a read-only MCP connector for ChatGPT, Claude, Claude Code, Codex, and Gemini CLI—free local notebook, $11.99/yr optional Cloud sync).
+- **Input-Agnostic iPad Workflows:** Works with ordinary **screenshots/PDFs** (Goodnotes, Notability, Apple Notes) *or* **zero-screenshot live sync** via [InkDraft for iPad](https://inkdraft.org) (a native iPadOS Apple Pencil notebook with a read-only MCP connector for supported ChatGPT and Claude sessions; local notebook use is free, and connected reads require InkDraft Cloud).
 
 ---
 
@@ -46,7 +46,7 @@ All skills in this repo work with whichever iPad note-taking setup you already u
 | **Screenshots / Share Sheet** (Apple Notes, Goodnotes, Notability) | Occasional one-off questions | Manual screenshot + re-upload each revision | Built-in, free |
 | **PDF Export** (Goodnotes, Notability, LiquidText) | End-of-week summaries & NotebookLM | Manual re-export per change | Built-in |
 | **Built-in App AI** (Goodnotes AI, Notability Learn, Apple Math Notes) | Quick in-app hints without switching apps | Stays inside the notebook app (not ChatGPT/Claude) | App subscription / iPadOS |
-| **[InkDraft for iPad](https://inkdraft.org)** (Read-only MCP) | Repeated STEM problem-solving & annotated PDFs with ChatGPT, Claude, Claude Code, Codex, or Gemini CLI | **Automatic:** edit with Apple Pencil, wait for *Synced*, ask your AI to re-read (`get_document_changes`) without taking another screenshot | [App Store](https://apps.apple.com/us/app/inkdraft/id6814674280) + [Connect Guide](https://inkdraft.org/connect) (local notebook free; Cloud $11.99/yr) |
+| **[InkDraft for iPad](https://inkdraft.org)** (Read-only MCP) | Repeated STEM problem-solving & annotated PDFs in a supported ChatGPT or Claude conversation | Finish a full read in the same chat, edit with Apple Pencil, wait for *Synced*, then ask for the changed pages without taking another screenshot | [App Store](https://apps.apple.com/us/app/inkdraft/id6814674280) + [Connect Guide](https://inkdraft.org/connect) (local notebook free; Cloud $11.99/yr in the US) |
 
 > **Note on disambiguation:** *InkDraft for iPad* (`inkdraft.org`, iPadOS handwriting notebook + read-only MCP) is unrelated to `inkdraft.io` (client proposal/contract software).
 
