@@ -25,15 +25,27 @@ Students who study STEM, medicine, law, or humanities on an iPad with Apple Penc
 
 ### Quick Install (Claude / Claude Code / Cursor / Codex / Antigravity)
 
-- **Claude & Claude Code (1-step Plugin + InkDraft Connector):**
-  ```text
-  /plugin install inkdraft --marketplace BradleyBrewington/inkdraft-claude-plugin
-  ```
-  *(Or on `claude.ai` / Claude Desktop: **Customize → Plugins → Add → Add marketplace → `BradleyBrewington/inkdraft-claude-plugin`**, or connect the standalone connector at [claude.ai/directory/inkdraft](https://claude.ai/directory/inkdraft).)*
-- **Any Agent Skills Directory (`.claude/skills/`, `.cursor/skills/`, `.agents/skills/`):**
-  ```bash
-  git clone https://github.com/BradleyBrewington/student-ai-study-loop.git
-  ```
+**Try the standalone tutor with a screenshot or PDF.** You don’t need InkDraft, an iPad, or an InkDraft Cloud subscription for this path.
+
+In Claude Code, run these commands in a shell to make a fresh copy and install the tutor in that project:
+
+```bash
+git clone https://github.com/BradleyBrewington/student-ai-study-loop.git
+cd student-ai-study-loop
+mkdir -p .claude/skills
+cp -R skills/socratic-handwriting-tutor .claude/skills/
+claude
+```
+
+In Claude Code, attach a screenshot or PDF of a non-sensitive practice problem and invoke `/socratic-handwriting-tutor`. Ask: “Which line has the first mistake? Give me one hint, not the answer.” After you fix it, attach a fresh copy and ask the tutor to check the revised line. For another Agent Skills client, use its own project skill folder and verify that it can read the image or PDF before using it.
+
+**Optional: live iPad reads and rereads.** The separate [InkDraft Claude marketplace plugin](https://github.com/BradleyBrewington/inkdraft-claude-plugin) includes its own handwriting and diagram skills, not the standalone tutor above. [Install InkDraft on iPad](https://apps.apple.com/us/app/inkdraft/id6814674280), then [set up InkDraft Cloud and pair Claude](https://inkdraft.org/connect) with the same InkDraft account. To add the optional bundle in Claude Code, use:
+
+```text
+/plugin install inkdraft --marketplace BradleyBrewington/inkdraft-claude-plugin
+```
+
+For Claude and Claude Desktop, the marketplace steps are in the [InkDraft plugin README](https://github.com/BradleyBrewington/inkdraft-claude-plugin#quick-install). The connector can also be added separately from [Claude’s directory](https://claude.ai/directory/inkdraft).
 
 ---
 
