@@ -10,8 +10,9 @@ Use this skill when a student shares handwritten work (math, calculus, physics, 
 ## Input Sources
 
 1. **Live iPad Sync (InkDraft MCP):** If the `inkdraft` MCP tools (`get_full_document`, `get_document_changes`, `get_document`, `get_pages`) are connected:
-   - On the first check, read the currently open document (`get_full_document`).
-   - After the student revises their handwriting on iPad and asks you to recheck, call `get_document_changes` with the previous `documentId` and `revision` to inspect only the updated page(s).
+   - On the first check (or in a new conversation), call `get_full_document({})` for the currently open **Synced** document. Follow every returned `nextCursor` with `get_full_document({cursor: nextCursor})` until `complete: true` and `nextCursor: null`. Retain the rendered page images and the completed `documentId` and `revision` as the baseline in this conversation; metadata alone or an incomplete batch is not a complete read.
+   - After the student revises their handwriting on iPad, waits for **Synced**, and asks for a recheck, call `get_document_changes({documentId, sinceRevision: priorRevision})`. Keep that original document ID and `sinceRevision` fixed on every continuation, adding `cursor: nextCursor` until `nextCursor` is null. Apply returned page images, `removedPageIds`, title and `pageOrder`, including metadata-only changes. Advance the stored baseline to the returned revision only after the final batch; do not discard unchanged images or judge stale/partial work.
+   - If the server returns `resync_required` or a `revision_conflict` occurs during a read, discard the stale baseline or mixed partial results and restart `get_full_document({})` without a cursor. Do not claim a fresh read until complete. See the [InkDraft tool reference](https://inkdraft.org/mcp-reference).
    - If the student asks about a different notebook than the one currently synced, politely ask them to open that document on their iPad and wait for **Synced** before retrying.
 2. **Screenshots / Photos / PDFs:** If no MCP connector is attached, inspect the uploaded image(s) or PDF pages directly.
 
