@@ -24,10 +24,10 @@ This guide compares practical, low-cost workflows that University Assistive Tech
 
 Students who write large (2–4 equations per zoomed iPad page) can turn rough handwritten scratchwork into clean typeset submission notes or study cards without manual cropping:
 
-1. **Write comfortably at high zoom** on iPad (using standard paper/screenshots or [InkDraft for iPad](https://apps.apple.com/us/app/inkdraft/id6814674280) connected to Claude or ChatGPT).
+1. **Write comfortably at high zoom** on iPad (using standard paper/screenshots or [InkDraft for iPad](https://apps.apple.com/us/app/inkdraft/id6814674280)). For the optional connected workflow, [set up InkDraft Cloud and pair ChatGPT or Claude](https://inkdraft.org/connect). In the open document, tap the Document menu (page icon), select Sync, wait for **Synced**, and ask for the first full read.
 2. **Use the ambiguity-safe transcription prompt** (from [`handwritten-notes-to-anki-obsidian`](../skills/handwritten-notes-to-anki-obsidian/SKILL.md)):
    > *"Read my handwritten pages and transcribe every step faithfully into clean LaTeX without silently 'fixing' my math unless you mark the correction separately. If any symbol or subscript is hard to read, list it under `[Verify Symbol]` with its page and line number so I can confirm."*
-3. **Revise and re-read without cropping:** If a line needs correction, erase/rewrite on the iPad and ask the assistant to re-read changed pages (`get_document_changes` in InkDraft, or attach one updated page photo).
+3. **Revise and re-read without cropping:** If a line needs correction, erase/rewrite on the iPad, wait for **Synced**, and ask for the changed pages in the same conversation after its first full read (`get_document_changes` in InkDraft, or attach one updated page photo). Confirm the new ink before using the transcription.
 4. **Export structured notes & flashcards:** Run [`scripts/study_export.py`](../scripts/study_export.py) to produce clean Markdown/LaTeX notes and Anki TSV cards.
 
 ---
